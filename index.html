@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Animated Yin-Yang</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: radial-gradient(circle at 20% 20%, #5b4bff 0%, #11133a 55%, #040417 100%);
+        min-height: 100%;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #f6f7ff;
+        text-align: center;
+        gap: 2.5rem;
+        padding: 3rem 1.5rem;
+      }
+
+      .scene {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      .yin-yang-wrapper {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: min(60vmin, 340px);
+        aspect-ratio: 1 / 1;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .yin-yang-wrapper::before {
+        content: "";
+        position: absolute;
+        inset: -12%;
+        border-radius: 50%;
+        background: conic-gradient(from 90deg, rgba(91, 75, 255, 0.25), rgba(58, 202, 255, 0.3), rgba(255, 90, 196, 0.25), rgba(91, 75, 255, 0.25));
+        filter: blur(18px);
+        z-index: 0;
+      }
+
+      .yin-yang {
+        --spin-duration: 9s;
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: linear-gradient(90deg, #020202 50%, #fefefe 50%);
+        overflow: hidden;
+        box-shadow: 0 12px 45px rgba(12, 13, 50, 0.45), inset 0 0 18px rgba(255, 255, 255, 0.08);
+        animation: spin var(--spin-duration) linear infinite;
+        z-index: 1;
+      }
+
+      .yin-yang::before,
+      .yin-yang::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        width: 50%;
+        height: 50%;
+        border-radius: 50%;
+        transform: translateX(-50%);
+      }
+
+      .yin-yang::before {
+        top: 0;
+        background: radial-gradient(circle at center, #ffffff 0 25%, #000000 26% 100%);
+      }
+
+      .yin-yang::after {
+        bottom: 0;
+        background: radial-gradient(circle at center, #000000 0 25%, #ffffff 26% 100%);
+      }
+
+      h1 {
+        font-size: clamp(1.6rem, 2vw + 1.1rem, 3rem);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #e0e6ff;
+      }
+
+      p {
+        max-width: 52ch;
+        font-size: clamp(1rem, 1vw + 0.75rem, 1.25rem);
+        line-height: 1.6;
+        color: rgba(232, 236, 255, 0.82);
+      }
+
+      .controls {
+        display: grid;
+        gap: 0.6rem;
+        justify-items: center;
+        width: min(90vw, 320px);
+        background: rgba(25, 28, 65, 0.55);
+        backdrop-filter: blur(10px);
+        border-radius: 999px;
+        padding: 0.85rem 1.25rem;
+        box-shadow: 0 12px 30px rgba(20, 24, 60, 0.4);
+      }
+
+      label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(180, 198, 255, 0.8);
+      }
+
+      label span[data-speed] {
+        color: #3acaff;
+        font-weight: 600;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        -webkit-appearance: none;
+        background: linear-gradient(90deg, #ff5ac4, #5b4bff, #3acaff);
+        height: 6px;
+        border-radius: 999px;
+        outline: none;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(91, 75, 255, 0.25);
+        border: 2px solid #5b4bff;
+        cursor: pointer;
+      }
+
+      input[type="range"]::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 2px solid #5b4bff;
+        box-shadow: 0 0 0 4px rgba(91, 75, 255, 0.25);
+        cursor: pointer;
+      }
+
+      #speed-help {
+        font-size: 0.85rem;
+        color: rgba(200, 210, 255, 0.75);
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-16px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .yin-yang,
+        .yin-yang-wrapper {
+          animation: none;
+        }
+
+        input[type="range"] {
+          display: none;
+        }
+
+        label span,
+        #speed-help {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene">
+      <div class="yin-yang-wrapper">
+        <div class="yin-yang" aria-label="Animated yin-yang symbol"></div>
+      </div>
+      <div class="controls">
+        <label for="speed">Rotation speed <span>(<span data-speed>9.0</span>s)</span></label>
+        <input
+          id="speed"
+          type="range"
+          min="3"
+          max="15"
+          step="0.5"
+          value="9"
+          aria-describedby="speed-help"
+        />
+        <p id="speed-help">Lower values spin faster; higher values slow the motion.</p>
+      </div>
+    </div>
+    <main>
+      <h1>Balance in Motion</h1>
+      <p>
+        Adjust the slider to tune how quickly the yin-yang rotates. The piece combines CSS gradients,
+        keyframes, and a touch of JavaScript to keep the motion responsive to your input while the
+        ambient glow adds a sense of energy and harmony.
+      </p>
+    </main>
+    <script>
+      const slider = document.querySelector('#speed');
+      const display = document.querySelector('[data-speed]');
+      const yinYang = document.querySelector('.yin-yang');
+
+      const setDuration = (value) => {
+        const seconds = Number(value).toFixed(1);
+        display.textContent = seconds;
+        yinYang.style.setProperty('--spin-duration', `${seconds}s`);
+      };
+
+      setDuration(slider.value);
+      slider.addEventListener('input', (event) => setDuration(event.target.value));
+    </script>
+  </body>
+</html>

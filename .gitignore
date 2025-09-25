@@ -1,0 +1,26 @@
+# Environments
+.venv/
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Node / frontend
+node_modules/
+dist/
+build/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
